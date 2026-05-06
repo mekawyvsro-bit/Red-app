@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>باقاتي Pro - إدارة العملاء</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080C14;
+  --s1: #0D1220;
+  --s2: #111928;
+  --card: #131C2E;
+  --card2: #182035;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.1);
+  --gold: #D4A843;
+  --gold2: #F0C060;
+  --gold-dim: rgba(212,168,67,0.12);
+  --teal: #0CC8B0;
+  --blue: #3E7BFF;
+  --green: #22C78B;
+  --red: #F25555;
+  --orange: #F0923A;
+  --text: #EEF2FF;
+  --muted: #7A88A8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Login Page */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--bg);
+}
+.login-card {
+  background: var(--card);
+  border-radius: 28px;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 32px 24px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+}
+.login-logo {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, var(--gold), #F0C060);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 20px;
+}
+.login-card h2 { font-size: 1.5rem; font-weight: 900; margin-bottom: 8px; }
+.login-card p { color: var(--muted); font-size: 0.8rem; margin-bottom: 24px; }
+.login-input {
+  width: 100%;
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: var(--text);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  outline: none;
+}
+.login-input:focus { border-color: var(--gold); }
+.login-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #B8891E, var(--gold));
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #080C14;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.switch-link {
+  color: var(--gold);
+  cursor: pointer;
+  font-size: 0.8rem;
+  margin-top: 16px;
+  display: inline-block;
+}
+
+/* Main App */
+#mainApp {
+  display: none;
+  min-height: 100vh;
+  background: var(--bg);
+}
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(8,12,20,0.94);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.topbar-logo { display: flex; align-items: center; gap: 9px; }
+.logo-icon {
+  width: 32px; height: 32px; border-radius: 9px;
+  background: linear-gradient(135deg, var(--gold), #F0C060);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.topbar-logo h1 { font-size: 1.05rem; font-weight: 900; }
+.topbar-logo h1 span { color: var(--gold); }
+.user-header { display: flex; align-items: center; gap: 10px; }
+.user-avatar {
+  width: 40px; height: 40px;
+  background: rgba(212,168,67,0.12);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+.top-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 6px 11px;
+  font-family: 'Cairo', sans-serif;
+  font-size: .7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.logout-btn { background: rgba(242,85,85,0.1); color: var(--red); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 12px;
+}
+.sc {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 11px 6px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.sc .num { font-size: 1.4rem; font-weight: 900; }
+.sc.s1 .num { color: var(--blue); }
+.sc.s2 .num { color: var(--orange); }
+.sc.s3 .num { color: var(--red); }
+.sc.s4 .num { color: var(--green); }
+.sc .lbl { font-size: .52rem; color: var(--muted); margin-top: 3px; }
+
+.day-tabs, .filter-row {
+  display: flex;
+  gap: 7px;
+  padding: 12px 12px 2px;
+  overflow-x: auto;
+}
+.dtab, .ftab {
+  flex-shrink: 0;
+  padding: 7px 15px;
+  border-radius: 10px;
+  font-size: .78rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  cursor: pointer;
+}
+.dtab.active, .ftab.active {
+  background: rgba(212,168,67,0.12);
+  color: var(--gold);
+  border-color: var(--gold);
+}
+.search-wrap { padding: 5px 12px; }
+.search-wrap input {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: var(--text);
+  font-family: 'Cairo', sans-serif;
+}
+.list { padding: 8px 12px 110px; display: flex; flex-direction: column; gap: 9px; }
+
+.cc {
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.cc.st-today { border-right: 3px solid var(--orange); }
+.cc.paid .pay-stripe { background: var(--green); height: 2.5px; }
+.cc.unpaid .pay-stripe { background: var(--red); height: 2.5px; }
+.cc-body { padding: 12px 13px; display: flex; flex-direction: column; gap: 9px; }
+.cc-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.cc-name { font-size: .97rem; font-weight: 800; }
+.cc-phone { font-size: .72rem; color: var(--muted); direction: ltr; }
+.badge {
+  font-size: .58rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-right: 4px;
+}
+.badge.today { background: rgba(240,146,58,0.1); color: var(--orange); }
+.badge.paid { background: rgba(34,199,139,0.1); color: var(--green); }
+.badge.unpaid { background: rgba(242,85,85,0.1); color: var(--red); }
+.tag {
+  font-size: .67rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(62,123,255,0.1);
+  color: #7BA8FF;
+  display: inline-block;
+  margin-left: 5px;
+}
+.pkg-tag { background: rgba(212,168,67,0.12); color: var(--gold); }
+.cc-actions { display: flex; padding: 8px 10px; gap: 6px; flex-wrap: wrap; }
+.bs {
+  flex: 1;
+  padding: 8px 4px;
+  border-radius: 9px;
+  font-family: 'Cairo', sans-serif;
+  font-size: .68rem;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+}
+.bs-pay { background: rgba(34,199,139,0.1); color: var(--green); }
+.bs-pay.done { background: rgba(242,85,85,0.1); color: var(--red); }
+.bs-edit { background: rgba(122,136,168,.08); color: var(--muted); border: 1px solid var(--border); }
+.bs-del { background: rgba(242,85,85,0.1); color: var(--red); }
+.whatsapp-btn { background: #25D36620; color: #25D366; border: 1px solid #25D36640; }
+
+.fab {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #B8891E, var(--gold));
+  color: #080C14;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 32px;
+  font-weight: 900;
+  cursor: pointer;
+  z-index: 200;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4,6,12,0.82);
+  backdrop-filter: blur(8px);
+  z-index: 300;
+  display: flex;
+  align-items: flex-end;
+  opacity: 0;
+  pointer-events: none;
+  transition: .25s;
+}
+.overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--s2);
+  border-radius: 22px 22px 0 0;
+  width: 100%;
+  max-width: 500px;
+  padding: 20px 16px 36px;
+  transform: translateY(100%);
+  transition: .32s;
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+.overlay.open .modal { transform: translateY(0); }
+.modal-handle {
+  width: 36px;
+  height: 4px;
+  background: #4A5570;
+  border-radius: 4px;
+  margin: 0 auto 16px;
+}
+.field { margin-bottom: 12px; }
+.field label {
+  font-size: .73rem;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+.field input, .field select {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 10px 13px;
+  color: var(--text);
+  font-family: 'Cairo', sans-serif;
+}
+.day-picker { display: flex; gap: 8px; justify-content: center; }
+.dopt {
+  width: 58px;
+  height: 58px;
+  border-radius: 13px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.dopt.sel { border-color: var(--gold); background: rgba(212,168,67,0.12); }
+.dopt .dn { font-size: 1.25rem; font-weight: 900; }
+.btn-main {
+  background: linear-gradient(135deg, #B8891E, var(--gold));
+  color: #080C14;
+  border: none;
+  border-radius: 13px;
+  padding: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.btn-cancel {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 13px;
+  border-radius: 13px;
+  cursor: pointer;
+}
+.modal-btns { display: flex; gap: 8px; margin-top: 10px; }
+.toast {
+  position: fixed;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--green);
+  color: #080C14;
+  padding: 9px 20px;
+  border-radius: 50px;
+  z-index: 999;
+  opacity: 0;
+  transition: .3s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; }
+.empty { text-align: center; padding: 50px; color: var(--muted); }
+
+.pkg-select-grid { display: flex; flex-direction: column; gap: 8px; }
+.pkg-opt {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pkg-opt.sel { border-color: var(--gold); background: rgba(212,168,67,0.12); }
+.pkg-name { font-weight: 700; font-size: .85rem; }
+.pkg-details { font-size: .65rem; color: var(--muted); margin-top: 2px; }
+.pkg-price { font-weight: 800; color: var(--green); }
+.pkg-profit { font-size: .6rem; color: var(--teal); }
+</style>
+</head>
+<body>
+
+<!-- Login Page -->
+<div id="loginPage" class="login-page">
+  <div class="login-card">
+    <div class="login-logo">📶</div>
+    <h2>باقاتي <span style="color:var(--gold)">Pro</span></h2>
+    <p>نظام إدارة عملاء الباقات</p>
+    <input type="text" id="loginUsername" class="login-input" placeholder="اسم المستخدم" value="admin">
+    <input type="password" id="loginPassword" class="login-input" placeholder="كلمة المرور" value="123">
+    <button class="login-btn" onclick="handleLogin()">دخول</button>
+    <div class="switch-link" onclick="showRegister()">✨ إنشاء حساب جديد</div>
+  </div>
+</div>
+
+<!-- Register Page -->
+<div id="registerPage" class="login-page" style="display:none;">
+  <div class="login-card">
+    <div class="login-logo">✨</div>
+    <h2>حساب جديد</h2>
+    <input type="text" id="regUsername" class="login-input" placeholder="اسم المستخدم">
+    <input type="text" id="regShopName" class="login-input" placeholder="اسم المحل / التاجر">
+    <input type="password" id="regPassword" class="login-input" placeholder="كلمة المرور">
+    <input type="password" id="regConfirm" class="login-input" placeholder="تأكيد كلمة المرور">
+    <button class="login-btn" onclick="handleRegister()">إنشاء حساب</button>
+    <div class="switch-link" onclick="showLogin()">↩️ لديك حساب؟ تسجيل دخول</div>
+  </div>
+</div>
+
+<!-- Main App -->
+<div id="mainApp">
+  <div class="topbar">
+    <div class="topbar-logo">
+      <div class="logo-icon">📶</div>
+      <h1>باقاتي <span>Pro</span></h1>
+    </div>
+    <div class="user-header">
+      <div class="user-avatar" id="userAvatar">👤</div>
+      <button class="top-btn logout-btn" onclick="logout()">🚪 خروج</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="sc s1"><div class="num" id="stAll">0</div><div class="lbl">الكل</div></div>
+    <div class="sc s2"><div class="num" id="stToday">0</div><div class="lbl">تجديد اليوم</div></div>
+    <div class="sc s3"><div class="num" id="stUnpaid">0</div><div class="lbl">لم يدفع</div></div>
+    <div class="sc s4"><div class="num" id="stPaid">0</div><div class="lbl">دفع ✓</div></div>
+  </div>
+
+  <div class="day-tabs">
+    <div class="dtab active" onclick="setDay('all',this)">الكل</div>
+    <div class="dtab" onclick="setDay(1,this)">يوم 1</div>
+    <div class="dtab" onclick="setDay(4,this)">يوم 4</div>
+    <div class="dtab" onclick="setDay(16,this)">يوم 16</div>
+    <div class="dtab" onclick="setDay(25,this)">يوم 25</div>
+  </div>
+
+  <div class="filter-row">
+    <div class="ftab active" onclick="setFilter('all',this)">الكل</div>
+    <div class="ftab" onclick="setFilter('unpaid',this)">❌ لم يدفع</div>
+    <div class="ftab" onclick="setFilter('paid',this)">✅ دفع</div>
+    <div class="ftab" onclick="setFilter('today',this)">🔥 تجديد اليوم</div>
+  </div>
+
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="🔍 ابحث باسم أو رقم..." oninput="render()">
+  </div>
+
+  <div class="list" id="clientList"></div>
+
+  <button class="fab" onclick="openAdd()">＋ إضافة عميل</button>
+  <div class="toast" id="toast"></div>
+
+  <!-- Add/Edit Modal -->
+  <div class="overlay" id="addModal" onclick="closeIfBg(event,'addModal')">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <h2 id="modalTitle">إضافة عميل</h2>
+      <div class="field"><label>الاسم</label><input id="fName" placeholder="اسم العميل"></div>
+      <div class="field"><label>رقم الموبايل</label><input id="fPhone" type="tel" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label>ملاحظات</label><input id="fNote" placeholder="اختياري"></div>
+      <div class="field">
+        <label>يوم التجديد</label>
+        <div class="day-picker">
+          <div class="dopt sel" data-d="1" onclick="selDay(1)"><div class="dn">1</div></div>
+          <div class="dopt" data-d="4" onclick="selDay(4)"><div class="dn">4</div></div>
+          <div class="dopt" data-d="16" onclick="selDay(16)"><div class="dn">16</div></div>
+          <div class="dopt" data-d="25" onclick="selDay(25)"><div class="dn">25</div></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>الباقة</label>
+        <div class="pkg-select-grid" id="pkgSelectGrid"></div>
+      </div>
+      <div class="field">
+        <label>حالة الدفع</label>
+        <select id="fPaid">
+          <option value="unpaid">❌ لم يدفع</option>
+          <option value="paid">✅ دفع</option>
+        </select>
+      </div>
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="closeModal('addModal')">إلغاء</button>
+        <button class="btn-main" onclick="saveClient()">💾 حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Modal -->
+  <div class="overlay" id="summaryModal" onclick="closeIfBg(event,'summaryModal')">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <h2>📊 الملخص</h2>
+      <div id="summaryContent"></div>
+      <button class="btn-main" style="width:100%;margin-top:10px" onclick="closeModal('summaryModal')">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// الباقات حسب طلبك
+const DEFAULT_PACKAGES = [
+  { id: 1, name: 'باقة 25GB', gb: 25, min: 2000, sell: 380, cost: 310 },
+  { id: 2, name: 'باقة 30GB', gb: 30, min: 3000, sell: 400, cost: 330 },
+  { id: 3, name: 'باقة 35GB', gb: 35, min: 3500, sell: 440, cost: 360 },
+  { id: 4, name: 'باقة 40GB', gb: 40, min: 4000, sell: 460, cost: 390 },
+  { id: 5, name: 'باقة 50GB', gb: 50, min: 5000, sell: 500, cost: 430 },
+  { id: 6, name: 'باقة 60GB', gb: 60, min: 7000, sell: 550, cost: 500 },
+  { id: 7, name: 'باقة 70GB', gb: 70, min: 9000, sell: 600, cost: 550 }
+];
+
+// المتغيرات العامة
+let currentUser = null;
+let clients = [];
+let packages = JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
+let currentDayFilter = 'all';
+let currentFilter = 'all';
+let selectedDay = 1;
+let selectedPkgId = 1;
+let editId = null;
+
+// دالة لجلب المستخدمين
+function getUsers() {
+  let users = localStorage.getItem('bqp_users');
+  if (users) return JSON.parse(users);
+  let defaultUsers = [{ id: 'admin1', username: 'admin', shopName: 'المتجر الرئيسي', password: '123', createdAt: Date.now() }];
+  localStorage.setItem('bqp_users', JSON.stringify(defaultUsers));
+  return defaultUsers;
+}
+
+function saveUsers(users) { 
+  localStorage.setItem('bqp_users', JSON.stringify(users)); 
+}
+
+function getMerchantData(merchantId) {
+  let data = localStorage.getItem('bqp_data_' + merchantId);
+  if (data) return JSON.parse(data);
+  return { clients: [], packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES)) };
+}
+
+function saveMerchantData(merchantId, data) { 
+  localStorage.setItem('bqp_data_' + merchantId, JSON.stringify(data)); 
+}
+
+function loadMerchantData() {
+  if (!currentUser) return;
+  let data = getMerchantData(currentUser.id);
+  clients = data.clients || [];
+  packages = data.packages || JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
+}
+
+function saveCurrentMerchant() {
+  if (!currentUser) return;
+  saveMerchantData(currentUser.id, { clients: clients, packages: packages });
+}
+
+// دوال تسجيل الدخول
+function handleLogin() {
+  let username = document.getElementById('loginUsername').value.trim();
+  let password = document.getElementById('loginPassword').value;
+  let users = getUsers();
+  let user = users.find(function(u) { return u.username === username && u.password === password; });
+  
+  if (user) {
+    currentUser = user;
+    loadMerchantData();
+    document.getElementById('userAvatar').innerHTML = user.shopName.charAt(0) || '👤';
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('registerPage').style.display = 'none';
+    document.getElementById('mainApp').style.display = 'block';
+    render();
+    showToast('مرحباً ' + user.shopName + ' 👋');
+  } else {
+    alert('❌ اسم المستخدم أو كلمة المرور غير صحيحة\n\nللاختبار: admin / 123');
+  }
+}
+
+function handleRegister() {
+  let username = document.getElementById('regUsername').value.trim();
+  let shopName = document.getElementById('regShopName').value.trim();
+  let password = document.getElementById('regPassword').value;
+  let confirm = document.getElementById('regConfirm').value;
+  
+  if (!username || !shopName || !password) { 
+    alert('⚠️ املأ جميع الحقول'); 
+    return; 
+  }
+  if (password !== confirm) { 
+    alert('❌ كلمة المرور غير متطابقة'); 
+    return; 
+  }
+  
+  let users = getUsers();
+  let exists = users.find(function(u) { return u.username === username; });
+  if (exists) { 
+    alert('❌ اسم المستخدم موجود'); 
+    return; 
+  }
+  
+  let newUser = { id: 'user_' + Date.now(), username: username, shopName: shopName, password: password, createdAt: Date.now() };
+  users.push(newUser);
+  saveUsers(users);
+  saveMerchantData(newUser.id, { clients: [], packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES)) });
+  alert('✅ تم إنشاء الحساب! يمكنك تسجيل الدخول الآن');
+  showLogin();
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('mainApp').style.display = 'none';
+  document.getElementById('loginUsername').value = 'admin';
+  document.getElementById('loginPassword').value = '123';
+}
+
+function showRegister() {
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('registerPage').style.display = 'flex';
+}
+
+function showLogin() {
+  document.getElementById('registerPage').style.display = 'none';
+  document.getElementById('loginPage').style.display = 'flex';
+}
+
+// الدوال الأساسية
+function todayDay() { 
+  return new Date().getDate(); 
+}
+
+function getPkg(id) { 
+  return packages.find(function(p) { return p.id === id; }); 
+}
+
+function profit(pkg) { 
+  return pkg ? (pkg.sell - pkg.cost) : 0; 
+}
+
+function clientStatus(c) {
+  let d = todayDay();
+  if (c.renewDay === d) return 'today';
+  return 'ok';
+}
+
+function updateStats() {
+  let base = (currentDayFilter === 'all') ? clients : clients.filter(function(c) { return c.renewDay === currentDayFilter; });
+  document.getElementById('stAll').textContent = base.length;
+  document.getElementById('stToday').textContent = clients.filter(function(c) { return clientStatus(c) === 'today'; }).length;
+  document.getElementById('stUnpaid').textContent = base.filter(function(c) { return c.paid === 'unpaid'; }).length;
+  document.getElementById('stPaid').textContent = base.filter(function(c) { return c.paid === 'paid'; }).length;
+}
+
+function setDay(d, el) {
+  currentDayFilter = d;
+  var tabs = document.querySelectorAll('.dtab');
+  for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove('active'); }
+  el.classList.add('active');
+  render();
+}
+
+function setFilter(f, el) {
+  currentFilter = f;
+  var tabs = document.querySelectorAll('.ftab');
+  for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove('active'); }
+  el.classList.add('active');
+  render();
+}
+
+function openWhatsApp(phone) {
+  var clean = phone.replace(/[^0-9+]/g, '');
+  if (clean.indexOf('+') !== 0) {
+    if (clean.indexOf('0') === 0) clean = '20' + clean.substring(1);
+    else if (clean.indexOf('20') !== 0) clean = '20' + clean;
+  }
+  window.open('https://wa.me/' + clean, '_blank');
+}
+
+function render() {
+  updateStats();
+  var q = document.getElementById('searchInput').value.trim().toLowerCase();
+  var list = [];
+  for (var i = 0; i < clients.length; i++) { list.push(clients[i]); }
+  
+  if (currentDayFilter !== 'all') {
+    list = list.filter(function(c) { return c.renewDay === currentDayFilter; });
+  }
+  if (currentFilter === 'unpaid') {
+    list = list.filter(function(c) { return c.paid === 'unpaid'; });
+  } else if (currentFilter === 'paid') {
+    list = list.filter(function(c) { return c.paid === 'paid'; });
+  } else if (currentFilter === 'today') {
+    list = list.filter(function(c) { return clientStatus(c) === 'today'; });
+  }
+  if (q) {
+    list = list.filter(function(c) { 
+      return c.name.toLowerCase().indexOf(q) !== -1 || c.phone.indexOf(q) !== -1; 
+    });
+  }
+  
+  var el = document.getElementById('clientList');
+  if (list.length === 0) {
+    el.innerHTML = '<div class="empty">📭 مفيش عملاء هنا<br>اضغط على زر + لإضافة عميل</div>';
+    return;
+  }
+  
+  var html = '';
+  for (var i = 0; i < list.length; i++) {
+    var c = list[i];
+    var st = clientStatus(c);
+    var paid = (c.paid === 'paid');
+    var pkg = getPkg(c.pkgId);
+    html += '<div class="cc st-' + st + ' ' + (paid ? 'paid' : 'unpaid') + '">';
+    html += '<div class="pay-stripe"></div>';
+    html += '<div class="cc-body">';
+    html += '<div class="cc-top">';
+    html += '<div><div class="cc-name">' + escapeHtml(c.name) + '</div>';
+    html += '<div class="cc-phone">' + c.phone + '</div></div>';
+    html += '<div><span class="badge ' + st + '">' + (st === 'today' ? '🔥 تجديد اليوم' : 'نشط') + '</span>';
+    html += '<span class="badge ' + (paid ? 'paid' : 'unpaid') + '">' + (paid ? '✅ دفع' : '❌ لم يدفع') + '</span></div>';
+    html += '</div>';
+    html += '<div>';
+    if (pkg) html += '<span class="tag pkg-tag">📶 ' + pkg.gb + 'G / ' + pkg.min.toLocaleString() + 'د</span>';
+    html += '<span class="tag">📅 يوم ' + c.renewDay + '</span>';
+    if (pkg) html += '<span class="tag">💰 ' + pkg.sell + ' ج</span>';
+    if (pkg) html += '<span class="tag">📈 +' + profit(pkg) + '</span>';
+    if (c.note) html += '<span class="tag">📝 ' + escapeHtml(c.note) + '</span>';
+    html += '</div>';
+    html += '</div>';
+    html += '<div class="cc-actions">';
+    html += '<button class="bs bs-pay ' + (paid ? 'done' : '') + '" onclick="togglePay(\'' + c.id + '\')">' + (paid ? '↩️ إلغاء' : '💰 سجل دفع') + '</button>';
+    html += '<button class="bs bs-edit" onclick="openEdit(\'' + c.id + '\')">✏️ تعديل</button>';
+    html += '<button class="bs whatsapp-btn" onclick="openWhatsApp(\'' + c.phone + '\')">💬 واتساب</button>';
+    html += '<button class="bs bs-del" onclick="delClient(\'' + c.id + '\')">🗑️ حذف</button>';
+    html += '</div></div>';
+  }
+  el.innerHTML = html;
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/[&<>]/g, function(m) {
+    if (m === '&') return '&amp;';
+    if (m === '<') return '&lt;';
+    if (m === '>') return '&gt;';
+    return m;
+  });
+}
+
+function renderPkgGrid(selId) {
+  var html = '';
+  for (var i = 0; i < packages.length; i++) {
+    var p = packages[i];
+    var pr = profit(p);
+    var selectedClass = (p.id === selId) ? 'sel' : '';
+    html += '<div class="pkg-opt ' + selectedClass + '" onclick="selectPkg(' + p.id + ')">';
+    html += '<div><div class="pkg-name">' + p.name + '</div>';
+    html += '<div class="pkg-details">📶 ' + p.gb + ' جيجا | 📞 ' + p.min.toLocaleString() + ' دقيقة</div></div>';
+    html += '<div><div class="pkg-price">' + p.sell + ' ج</div>';
+    html += '<div class="pkg-profit">مكسب +' + pr + ' ج</div></div></div>';
+  }
+  document.getElementById('pkgSelectGrid').innerHTML = html;
+}
+
+function selectPkg(id) {
+  selectedPkgId = id;
+  var opts = document.querySelectorAll('.pkg-opt');
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].classList.remove('sel');
+  }
+  var selected = document.querySelector('.pkg-opt[onclick="selectPkg(' + id + ')"]');
+  if (selected) selected.classList.add('sel');
+}
+
+function selDay(d) {
+  selectedDay = d;
+  var opts = document.querySelectorAll('.dopt');
+  for (var i = 0; i < opts.length; i++) {
+    var day = parseInt(opts[i].getAttribute('data-d'));
+    if (day === d) opts[i].classList.add('sel');
+    else opts[i].classList.remove('sel');
+  }
+}
+
+function openAdd() {
+  editId = null;
+  document.getElementById('modalTitle').textContent = 'إضافة عميل جديد';
+  document.getElementById('fName').value = '';
+  document.getElementById('fPhone').value = '';
+  document.getElementById('fNote').value = '';
+  document.getElementById('fPaid').value = 'unpaid';
+  selectedDay = 1;
+  selectedPkgId = packages[0] ? packages[0].id : 1;
+  selDay(1);
+  renderPkgGrid(selectedPkgId);
+  openModal('addModal');
+}
+
+function openEdit(id) {
+  editId = id;
+  var c = null;
+  for (var i = 0; i < clients.length; i++) {
+    if (clients[i].id === id) { c = clients[i]; break; }
+  }
+  if (!c) return;
+  document.getElementById('modalTitle').textContent = 'تعديل العميل';
+  document.getElementById('fName').value = c.name;
+  document.getElementById('fPhone').value = c.phone;
+  document.getElementById('fNote').value = c.note || '';
+  document.getElementById('fPaid').value = c.paid;
+  selectedDay = c.renewDay;
+  selectedPkgId = c.pkgId;
+  selDay(c.renewDay);
+  renderPkgGrid(c.pkgId);
+  openModal('addModal');
+}
+
+function saveClient() {
+  var name = document.getElementById('fName').value.trim();
+  var phone = document.getElementById('fPhone').value.trim();
+  var note = document.getElementById('fNote').value.trim();
+  var paid = document.getElementById('fPaid').value;
+  
+  if (!name || !phone) { 
+    showToast('⚠️ اكتب الاسم والرقم', 'var(--orange)'); 
+    return; 
+  }
+  if (!selectedPkgId) { 
+    showToast('⚠️ اختر الباقة', 'var(--orange)'); 
+    return; 
+  }
+  
+  if (editId) {
+    for (var i = 0; i < clients.length; i++) {
+      if (clients[i].id === editId) {
+        clients[i] = { id: clients[i].id, name: name, phone: phone, note: note, paid: paid, renewDay: selectedDay, pkgId: selectedPkgId };
+        break;
+      }
+    }
+    showToast('✅ تم التعديل');
+  } else {
+    var newId = Date.now().toString();
+    clients.push({ id: newId, name: name, phone: phone, note: note, paid: paid, renewDay: selectedDay, pkgId: selectedPkgId });
+    showToast('✅ تمت الإضافة');
+  }
+  saveCurrentMerchant();
+  closeModal('addModal');
+  render();
+}
+
+function delClient(id) {
+  if (!confirm('هل أنت متأكد من حذف هذا العميل؟')) return;
+  var newClients = [];
+  for (var i = 0; i < clients.length; i++) {
+    if (clients[i].id !== id) newClients.push(clients[i]);
+  }
+  clients = newClients;
+  saveCurrentMerchant();
+  render();
+  showToast('🗑️ تم الحذف', 'var(--red)');
+}
+
+function togglePay(id) {
+  for (var i = 0; i < clients.length; i++) {
+    if (clients[i].id === id) {
+      clients[i].paid = (clients[i].paid === 'paid') ? 'unpaid' : 'paid';
+      break;
+    }
+  }
+  saveCurrentMerchant();
+  render();
+  var msg = (clients.find(function(c) { return c.id === id; }).paid === 'paid') ? '✅ تم تسجيل الدفع' : '↩️ تم إلغاء الدفع';
+  showToast(msg, (clients.find(function(c) { return c.id === id; }).paid === 'paid') ? 'var(--green)' : 'var(--orange)');
+}
+
+function openSummary() {
+  var total = clients.length;
+  var paid = 0;
+  for (var i = 0; i < clients.length; i++) {
+    if (clients[i].paid === 'paid') paid++;
+  }
+  var unpaid = total - paid;
+  var todayCount = 0;
+  for (var i = 0; i < clients.length; i++) {
+    if (clientStatus(clients[i]) === 'today') todayCount++;
+  }
+  var content = '<div style="margin:10px 0; padding:10px; background:var(--card); border-radius:12px;">';
+  content += '<div style="margin:8px 0"><strong>👥 إجمالي العملاء:</strong> ' + total + ' عميل</div>';
+  content += '<div style="margin:8px 0"><strong>✅ دفعوا هذا الشهر:</strong> ' + paid + ' عميل</div>';
+  content += '<div style="margin:8px 0"><strong>❌ لم يدفعوا:</strong> ' + unpaid + ' عميل</div>';
+  content += '<div style="margin:8px 0"><strong>🔥 تجديد اليوم:</strong> ' + todayCount + ' عميل</div>';
+  content += '</div>';
+  document.getElementById('summaryContent').innerHTML = content;
+  openModal('summaryModal');
+}
+
+function openModal(id) { 
+  document.getElementById(id).classList.add('open'); 
+}
+
+function closeModal(id) { 
+  document.getElementById(id).classList.remove('open'); 
+}
+
+function closeIfBg(e, id) { 
+  if (e.target === document.getElementById(id)) closeModal(id); 
+}
+
+function showToast(msg, bg) {
+  bg = bg || 'var(--green)';
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = bg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 2000);
+}
+
+// إضافة عملاء تجريبيين للتجربة
+function addSampleClients() {
+  if (clients.length === 0) {
+    var today = todayDay();
+    clients.push({ id: '1', name: 'أحمد محمد', phone: '01001234567', note: 'شارع النصر', paid: 'paid', renewDay: 1, pkgId: 1 });
+    clients.push({ id: '2', name: 'سارة علي', phone: '01007654321', note: 'مدينة نصر', paid: 'unpaid', renewDay: 4, pkgId: 2 });
+    clients.push({ id: '3', name: 'محمد إبراهيم', phone: '01005556666', note: '', paid: 'paid', renewDay: today, pkgId: 3 });
+    saveCurrentMerchant();
+  }
+}
+
+// بداية التشغيل
+render();
+addSampleClients();
+</script>
+</body>
+</html>
